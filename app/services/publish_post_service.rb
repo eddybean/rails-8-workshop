@@ -19,6 +19,9 @@ class PublishPostService
     return failure("すでに公開されています") if @post.published?
 
     if @post.update(published_at: Time.current)
+      # Phase 5: Solid Queue でバックグラウンドジョブを非同期実行
+      # after_commit フックと同等の動作 (トランザクション後にエンキュー)
+      PostPublishedNotificationJob.perform_later(@post.id)
       Result.new(success?: true, post: @post, error: nil)
     else
       failure(@post.errors.full_messages.to_sentence)
