@@ -1,11 +1,10 @@
 class PostsController < ApplicationController
   before_action :require_authentication, except: [ :index, :show ]
   before_action :set_post, only: [ :show, :edit, :update, :destroy ]
-  before_action :require_ownership, only: [ :edit, :update, :destroy ]
 
   def index
-    # Phase 2: Service Layer - PostsQuery でクエリロジックをコントローラーから分離
-    @posts = PostsQuery.new.published
+    # Phase 4: Pundit Scope で認可に基づいた投稿の絞り込み
+    @posts = policy_scope(Post).includes(:author).recent
   end
 
   def show
@@ -15,10 +14,12 @@ class PostsController < ApplicationController
 
   def new
     @post = Post.new
+    authorize @post
   end
 
   def create
     @post = Current.user.posts.build(post_params)
+    authorize @post
     if @post.save
       redirect_to @post, notice: "投稿を作成しました"
     else
@@ -26,9 +27,12 @@ class PostsController < ApplicationController
     end
   end
 
-  def edit; end
+  def edit
+    authorize @post
+  end
 
   def update
+    authorize @post
     if @post.update(post_params)
       redirect_to @post, notice: "投稿を更新しました"
     else
@@ -37,6 +41,7 @@ class PostsController < ApplicationController
   end
 
   def destroy
+    authorize @post
     @post.destroy!
     redirect_to posts_url, notice: "投稿を削除しました", status: :see_other
   end
@@ -45,12 +50,6 @@ class PostsController < ApplicationController
 
   def set_post
     @post = Post.find(params[:id])
-  end
-
-  def require_ownership
-    unless @post.author == Current.user
-      redirect_to root_url, alert: "この操作は許可されていません"
-    end
   end
 
   def post_params

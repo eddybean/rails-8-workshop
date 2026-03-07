@@ -5,6 +5,8 @@ class CommentsController < ApplicationController
 
   def create
     @comment = @post.comments.build(comment_params.merge(author: Current.user))
+    authorize @comment
+
     if @comment.save
       # Phase 3: Turbo Stream で複数の DOM 要素を一度に更新
       respond_to do |format|
@@ -18,9 +20,7 @@ class CommentsController < ApplicationController
   end
 
   def destroy
-    unless @comment.author == Current.user
-      return redirect_to @post, alert: "この操作は許可されていません"
-    end
+    authorize @comment
 
     @comment.destroy!
     redirect_to @post, notice: "コメントを削除しました", status: :see_other

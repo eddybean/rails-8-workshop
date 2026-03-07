@@ -1,6 +1,10 @@
 class SessionsController < ApplicationController
   allow_unauthenticated_access only: %i[ new create ]
-  rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_session_path, alert: "Try again later." }
+  # Phase 4: Rails 8 組み込みのレート制限 (IP アドレスベース)
+  # 3分間に10回以上ログインを試みると制限される
+  rate_limit to: 10, within: 3.minutes, only: :create,
+             by: -> { request.remote_ip },
+             with: -> { redirect_to new_session_path, alert: "ログイン試行が多すぎます。しばらく待ってから再試行してください。" }
 
   def new
   end

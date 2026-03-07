@@ -44,6 +44,7 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
     assert_no_difference("Comment.count") do
       delete post_comment_url(@post, @comment)
     end
-    assert_redirected_to post_url(@post)
+    # Phase 4: Pundit::NotAuthorizedError → root_url にリダイレクト
+    assert_redirected_to root_url
   end
 end

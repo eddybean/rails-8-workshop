@@ -17,6 +17,7 @@
       "Bash(npx prettier *)",
       "Bash(npx eslint *)",
       "Bash(bin/rails test *)",
+      "Bash(bin/rails generate *)",
       "Bash(git add *)",
       "Bash(git commit *)"
     ],
