@@ -1,0 +1,23 @@
+default: &default
+  dispatchers:
+    - polling_interval: 1
+      batch_size: 500
+  workers:
+    # 注意: queues: "*" はパフォーマンス低下を招くため、キュー名を明示する
+    - queues: [default, mailers]
+      threads: 5
+      processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
+      polling_interval: 0.1
+    - queues: [critical]
+      threads: 3
+      processes: 1
+      polling_interval: 0.05
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default
