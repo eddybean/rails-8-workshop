@@ -6,7 +6,11 @@ class CommentsController < ApplicationController
   def create
     @comment = @post.comments.build(comment_params.merge(author: Current.user))
     if @comment.save
-      redirect_to @post, notice: "コメントを追加しました"
+      # Phase 3: Turbo Stream で複数の DOM 要素を一度に更新
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to @post, notice: "コメントを追加しました" }
+      end
     else
       @comments = @post.comments.includes(:author).recent
       render "posts/show", status: :unprocessable_entity

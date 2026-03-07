@@ -2,37 +2,43 @@
 
 <div class="max-w-2xl">
   <!-- 投稿ヘッダー -->
-  <div class="mb-8">
-    <div class="flex items-start justify-between mb-4">
-      <div class="flex-1">
-        <% if @post.draft? %>
-          <span class="inline-block px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full mb-2">下書き</span>
-        <% end %>
-        <h1 class="text-3xl font-bold text-gray-900"><%= @post.title %></h1>
-      </div>
-      <% if authenticated? && @post.author == Current.user %>
-        <div class="flex items-center gap-2 ml-4">
+  <%# Phase 3: Turbo Frame でインライン編集を実現 %>
+  <%# edit ページで同じ ID の turbo_frame_tag を返すと、ページ遷移なしに置き換わる %>
+  <%= turbo_frame_tag "post-#{@post.id}-header" do %>
+    <div class="mb-8">
+      <div class="flex items-start justify-between mb-4">
+        <div class="flex-1">
           <% if @post.draft? %>
-            <%= button_to "公開する", post_publication_path(@post), method: :post,
-                  class: "text-sm bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 cursor-pointer" %>
-          <% else %>
-            <%= button_to "下書きに戻す", post_publication_path(@post), method: :delete,
-                  class: "text-sm bg-yellow-600 text-white px-3 py-1 rounded hover:bg-yellow-700 cursor-pointer",
-                  data: { turbo_confirm: "下書きに戻しますか？" } %>
+            <span class="inline-block px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full mb-2">下書き</span>
           <% end %>
-          <%= link_to "編集", edit_post_path(@post), class: "text-sm text-indigo-600 hover:underline" %>
-          <%= button_to "削除", post_path(@post), method: :delete,
-                data: { turbo_confirm: "本当に削除しますか？この操作は取り消せません。" },
-                class: "text-sm text-red-600 hover:underline bg-transparent border-none cursor-pointer" %>
+          <h1 class="text-3xl font-bold text-gray-900"><%= @post.title %></h1>
         </div>
-      <% end %>
-    </div>
+        <% if authenticated? && @post.author == Current.user %>
+          <div class="flex items-center gap-2 ml-4">
+            <% if @post.draft? %>
+              <%= button_to "公開する", post_publication_path(@post), method: :post,
+                    class: "text-sm bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 cursor-pointer" %>
+            <% else %>
+              <%= button_to "下書きに戻す", post_publication_path(@post), method: :delete,
+                    class: "text-sm bg-yellow-600 text-white px-3 py-1 rounded hover:bg-yellow-700 cursor-pointer",
+                    data: { turbo_confirm: "下書きに戻しますか？" } %>
+            <% end %>
+            <%# Turbo Frame: edit リンクをクリックすると edit ページから同じ frame ID を探す %>
+            <%= link_to "編集", edit_post_path(@post), class: "text-sm text-indigo-600 hover:underline",
+                  data: { turbo_frame: "post-#{@post.id}-header" } %>
+            <%= button_to "削除", post_path(@post), method: :delete,
+                  data: { turbo_confirm: "本当に削除しますか？この操作は取り消せません。" },
+                  class: "text-sm text-red-600 hover:underline bg-transparent border-none cursor-pointer" %>
+          </div>
+        <% end %>
+      </div>
 
-    <div class="flex items-center gap-4 text-sm text-gray-500 mb-6">
-      <span>by <%= @post.author.name.presence || @post.author.email_address %></span>
-      <span><%= time_tag @post.created_at, @post.created_at.strftime("%Y年%m月%d日") %></span>
+      <div class="flex items-center gap-4 text-sm text-gray-500 mb-6">
+        <span>by <%= @post.author.name.presence || @post.author.email_address %></span>
+        <span><%= time_tag @post.created_at, @post.created_at.strftime("%Y年%m月%d日") %></span>
+      </div>
     </div>
-  </div>
+  <% end %>
 
   <!-- 投稿本文 -->
   <div class="prose max-w-none mb-12 text-gray-800 leading-relaxed whitespace-pre-wrap">
@@ -45,12 +51,12 @@
       コメント (<span id="comment-count"><%= @comments.size %></span>)
     </h2>
 
-    <!-- コメント一覧 -->
+    <!-- コメント一覧 (Turbo Stream の append ターゲット) -->
     <div id="comments-list" class="space-y-4 mb-8">
       <%= render @comments %>
     </div>
 
-    <!-- コメント投稿フォーム -->
+    <!-- コメント投稿フォーム (Turbo Stream で reset される) -->
     <% if authenticated? %>
       <div id="comment-form">
         <%= render "comments/form", post: @post, comment: @comment %>

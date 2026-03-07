@@ -5,9 +5,14 @@
     </div>
   <% end %>
 
-  <div>
+  <%# Phase 3: Stimulus コントローラーで文字数カウントを追加 %>
+  <div data-controller="character-count" data-character-count-max-value="2000">
     <%= f.label :body, "コメントを入力", class: "block text-sm font-medium text-gray-700 mb-1" %>
-    <%= f.text_area :body, rows: 3, class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500", placeholder: "コメントを入力してください..." %>
+    <%= f.text_area :body, rows: 3,
+          class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500",
+          placeholder: "コメントを入力してください...",
+          data: { character_count_target: "input", action: "input->character-count#update" } %>
+    <span class="text-xs text-gray-400 mt-1 block" data-character-count-target="count">残り 2000 文字</span>
   </div>
 
   <%= f.submit "コメントする", class: "bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 cursor-pointer" %>

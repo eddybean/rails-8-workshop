@@ -16,7 +16,9 @@
       "Bash(npx vitest *)",
       "Bash(npx prettier *)",
       "Bash(npx eslint *)",
-      "Bash(bin/rails test *)"
+      "Bash(bin/rails test *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
     ],
     "deny": [
       "Bash(sudo *)",
@@ -37,8 +39,6 @@
       "Bash(rm *)",
       "Bash(mv *)",
       "Bash(curl *)",
-      "Bash(git add *)",
-      "Bash(git commit *)",
       "Bash(git push *)",
       "Bash(git merge *)",
       "Bash(npm install *)",
