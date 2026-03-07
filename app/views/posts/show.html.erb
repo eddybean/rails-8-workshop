@@ -12,6 +12,14 @@
       </div>
       <% if authenticated? && @post.author == Current.user %>
         <div class="flex items-center gap-2 ml-4">
+          <% if @post.draft? %>
+            <%= button_to "公開する", post_publication_path(@post), method: :post,
+                  class: "text-sm bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 cursor-pointer" %>
+          <% else %>
+            <%= button_to "下書きに戻す", post_publication_path(@post), method: :delete,
+                  class: "text-sm bg-yellow-600 text-white px-3 py-1 rounded hover:bg-yellow-700 cursor-pointer",
+                  data: { turbo_confirm: "下書きに戻しますか？" } %>
+          <% end %>
           <%= link_to "編集", edit_post_path(@post), class: "text-sm text-indigo-600 hover:underline" %>
           <%= button_to "削除", post_path(@post), method: :delete,
                 data: { turbo_confirm: "本当に削除しますか？この操作は取り消せません。" },

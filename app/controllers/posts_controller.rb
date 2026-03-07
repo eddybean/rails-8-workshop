@@ -4,7 +4,8 @@ class PostsController < ApplicationController
   before_action :require_ownership, only: [ :edit, :update, :destroy ]
 
   def index
-    @posts = Post.published.includes(:author).recent
+    # Phase 2: Service Layer - PostsQuery でクエリロジックをコントローラーから分離
+    @posts = PostsQuery.new.published
   end
 
   def show

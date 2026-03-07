@@ -15,7 +15,8 @@
       "Bash(npx tsc:*)",
       "Bash(npx vitest *)",
       "Bash(npx prettier *)",
-      "Bash(npx eslint *)"
+      "Bash(npx eslint *)",
+      "Bash(bin/rails test *)"
     ],
     "deny": [
       "Bash(sudo *)",
