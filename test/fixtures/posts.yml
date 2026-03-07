@@ -1,0 +1,17 @@
+published_post:
+  title: Rails を始めよう
+  body: Rails は素晴らしい Web フレームワークです。このチュートリアルでは基本から学べます。Hotwire で React 不要のリアルタイム UI を実現します。
+  published_at: <%= 1.day.ago %>
+  author: alice
+
+draft_post:
+  title: 下書き投稿
+  body: これはまだ公開されていない投稿です。編集中の内容が含まれています。Service Layer の解説を追記予定。
+  published_at: ~
+  author: alice
+
+bobs_post:
+  title: Bob の投稿
+  body: Bob が書いた公開済みの投稿です。Active Record の N+1 問題について解説します。まずは includes メソッドから。
+  published_at: <%= 2.days.ago %>
+  author: bob

@@ -1,0 +1,9 @@
+first_comment:
+  body: 素晴らしい記事ですね！Rails の魅力が伝わります。
+  post: published_post
+  author: bob
+
+second_comment:
+  body: Active Record の解説がとても分かりやすかったです。続きも楽しみにしています。
+  post: published_post
+  author: alice

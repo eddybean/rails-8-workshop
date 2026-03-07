@@ -1,0 +1,17 @@
+<div id="<%= dom_id(comment) %>" class="bg-white rounded-lg border border-gray-200 p-4">
+  <div class="flex items-start justify-between">
+    <div class="flex-1">
+      <p class="text-gray-800 text-sm whitespace-pre-wrap"><%= comment.body %></p>
+    </div>
+    <% if authenticated? && comment.author == Current.user %>
+      <%= button_to "削除", post_comment_path(comment.post, comment), method: :delete,
+            data: { turbo_confirm: "コメントを削除しますか？" },
+            class: "ml-4 text-xs text-red-500 hover:text-red-700 bg-transparent border-none cursor-pointer" %>
+    <% end %>
+  </div>
+  <div class="mt-2 text-xs text-gray-400">
+    <span><%= comment.author.name.presence || comment.author.email_address %></span>
+    <span class="mx-1">·</span>
+    <span><%= time_tag comment.created_at, comment.created_at.strftime("%Y年%m月%d日 %H:%M") %></span>
+  </div>
+</div>

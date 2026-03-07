@@ -1,0 +1,11 @@
+<% password_digest = BCrypt::Password.create("password123secure") %>
+
+alice:
+  email_address: alice@example.com
+  password_digest: <%= password_digest %>
+  name: Alice Yamada
+
+bob:
+  email_address: bob@example.com
+  password_digest: <%= password_digest %>
+  name: Bob Tanaka
